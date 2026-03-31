@@ -1,0 +1,9 @@
+# No external dependencies required.
+# Python standard library only:
+#   subprocess, re, datetime, os, json, hashlib
+
+# For running tests:
+# unittest is part of Python's standard library
+
+# Optional (development only):
+# pytest>=7.0.0
