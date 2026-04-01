@@ -93,6 +93,20 @@ SESSION_STATS = {
 # LOGGING
 # ============================================================
 
+def log_alert(command: str, timestamp_str: str) -> None:
+    """Log high-risk alerts to a dedicated file in the logs/ directory."""
+    # Ensure logs directory exists relative to current script
+    log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+    if not os.path.exists(log_dir):
+        os.makedirs(log_dir)
+
+    alert_file = os.path.join(log_dir, "alerts.log")
+    
+    # Append high-risk entry using context manager
+    with open(alert_file, "a") as f:
+        f.write(f"{timestamp_str} HIGH RISK: {command}\n")
+
+
 def log_event(status: str, command: str, message: str, risk: str = "LOW") -> None:
     """Append a structured log entry to the log file."""
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -107,6 +121,9 @@ def log_event(status: str, command: str, message: str, risk: str = "LOW") -> Non
         f.write(entry)
 
     if risk == "HIGH":
+        # Log to dedicated alert file
+        log_alert(command, timestamp)
+        
         print(f"\n{'='*60}")
         print(f"  [!] HIGH RISK ALERT GENERATED")
         print(f"  [!] Command: {command}")
